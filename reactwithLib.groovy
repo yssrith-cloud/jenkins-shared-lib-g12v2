@@ -50,7 +50,7 @@ pipeline {
         stage("Build"){
             steps{
                script{
-                def imageName = dockerBuild(
+                def imageName = dockerbuild(
                     imageName: 'lib-react-jenkin', 
                     imageTag: 'v1.0.0',
                     dockerfile: "lib.Dockerfile" ,

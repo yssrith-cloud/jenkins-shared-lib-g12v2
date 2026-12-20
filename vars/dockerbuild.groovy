@@ -14,6 +14,9 @@ def call(Map config = [:]) {
     // Automatically detect project type
     def scanner = new ProjectTypeScanner(this)
     def project = scanner.scan()
+    env.PROJECT_TYPE = project.type
+    env.PROJECT_RUNTIME = project.runtime
+    env.PROJECT_BUILD_TOOL = project.tool
 
     echo "Project Type: ${project.type}"
     echo "Runtime: ${project.runtime}"
@@ -30,6 +33,7 @@ def call(Map config = [:]) {
     }
 
     echo "Selected template: ${template}"
+    env.DOCKER_TEMPLATE = template
 
     // Load Dockerfile from Shared Library
     def content = libraryResource("docker/${template}")

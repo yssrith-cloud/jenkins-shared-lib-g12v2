@@ -14,8 +14,12 @@ def call(String status) {
                 curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
                     -d "chat_id=${CHAT_ID}" \
                     --data-urlencode "text=Build Status: ${BUILD_STATUS}
-                    Job: ${JOB_NAME}
-                    Build Number: ${BUILD_NUMBER}"
+Job: ${JOB_NAME}
+Build Number: ${BUILD_NUMBER}
+Project Type: ${PROJECT_TYPE:-Unknown}
+Runtime: ${PROJECT_RUNTIME:-Unknown}
+Build Tool: ${PROJECT_BUILD_TOOL:-Unknown}
+Dockerfile: ${DOCKER_TEMPLATE:-Not selected}"
             '''
         }
     }
